@@ -176,9 +176,9 @@ void defgraph::demo_graph(mobj::Axis_Coord_System coord_system) {
     
     // Transformación de unidades de angulo: rad <=> dec
     if(Bccf_rad) {
-        Accf_dec = (180.0f / M_PI) * Accf_rad;
+        Accf_dec = (180.0f / C_PI) * Accf_rad;
     } else {
-        Accf_rad = (M_PI / 180.0f) * Accf_dec;
+        Accf_rad = (C_PI / 180.0f) * Accf_dec;
     }
 
 
@@ -407,7 +407,7 @@ void defgraph::ImGui_demo_graph(void) {
             ImGui::Checkbox("Radianes ##Circunferencia", &Bccf_rad);
             
             if(Bccf_rad) 
-                ImGui::SliderFloat("rad ##Cirfunferencia", &Accf_rad, -2.0f * M_PI, 2.0f * M_PI, "%.2f");
+                ImGui::SliderFloat("rad ##Cirfunferencia", &Accf_rad, -C_2_PI, C_2_PI, "%.2f");
             else
                 ImGui::SliderFloat("dec ##Cirfunferencia", &Accf_dec, -360.0f, 360.0f, "%.2f");
 

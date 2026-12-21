@@ -111,12 +111,12 @@ void mobj::Axis_Coord_System::debug(bool on) {
                 "   rotation = %.6f rad\n"
                 "   0.000000 rad =< rotation < %.6f rad\n"
                 "Escala de ambos ejes:\n",
-                origin.x, origin.y, rotation, 2.0f * M_PI
+                origin.x, origin.y, rotation, C_2_PI
             );
 
             ImGui::SliderFloat("origin.x", &origin.x, 0.0f, GW_Window.width);
             ImGui::SliderFloat("origin.y", &origin.y, 0.0f, GW_Window.height);
-            ImGui::SliderFloat("rotation", &rotation, 0.0f, 2.0f * M_PI, "%.6f");
+            ImGui::SliderFloat("rotation", &rotation, 0.0f, C_2_PI, "%.6f");
             ImGui::TreePop();
         }
 
@@ -820,21 +820,21 @@ int mobj::Euclidean_Segment2::render(Axis_Coord_System coord_system) {
     const float angle = std::atan2f(p2.y - p1.y, p2.x - p1.x);
     SDL_FPoint p_selected_down[2] = {
         {
-            p1.x + this->grosor * std::cosf(angle + M_PI_2),
-            p1.y + this->grosor * std::sinf(angle + M_PI_2),
+            p1.x + this->grosor * std::cosf(angle + C_PI_2),
+            p1.y + this->grosor * std::sinf(angle + C_PI_2),
         }, {
-            p1.x + this->grosor * std::cosf(angle - M_PI_2),
-            p1.y + this->grosor * std::sinf(angle - M_PI_2),
+            p1.x + this->grosor * std::cosf(angle - C_PI_2),
+            p1.y + this->grosor * std::sinf(angle - C_PI_2),
         }
     };
     
     SDL_FPoint p_selected_up[2] = {
         {
-            p2.x + grosor * std::cosf(angle + M_PI_2),
-            p2.y + grosor * std::sinf(angle + M_PI_2)
+            p2.x + grosor * std::cosf(angle + C_PI_2),
+            p2.y + grosor * std::sinf(angle + C_PI_2)
         },{
-            p2.x + grosor * std::cosf(angle - M_PI_2),
-            p2.y + grosor * std::sinf(angle - M_PI_2)
+            p2.x + grosor * std::cosf(angle - C_PI_2),
+            p2.y + grosor * std::sinf(angle - C_PI_2)
         }
     };
     

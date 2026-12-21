@@ -7,6 +7,10 @@
 #define FPS_MICROSECONDS 16     // 16 ms => 60 fps
 #define FPS_TIMES 60            // 60 fps
 
+#define C_PI    3.1415926535897932384626433832795f
+#define C_PI_2  1.5707963267948966192313216916398f
+#define C_2_PI  6.2831853071795864769252867665590f
+
 #ifndef IS_INCLUDED_CPP
 #define IS_INCLUDED_CPP
     #include <iostream>
