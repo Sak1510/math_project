@@ -99,7 +99,7 @@ const std::string graficas_names[] = {
     "Batma"
 };
 
-void defgraph::demo_graph(rnd::Axis_Coord_System coord_system) {
+void defgraph::demo_graph(mobj::Axis_Coord_System coord_system) {
     rnd::Graph_Window GW_Window = coord_system.GW_Window;
     const float scalerX = coord_system.getAxisScaler(rnd::CoordType::X);
     const float scalerY = coord_system.getAxisScaler(rnd::CoordType::Y);
@@ -601,7 +601,7 @@ const float f_ht_g(float x);
 const float f_ht_h(float x);
 const float f_ht_p(float x);
 
-void defgraph::hearth(rnd::Graph_Window GW_Window, rnd::Axis_Coord_System coord_system, const float h, const float k, const float g) {
+void defgraph::hearth(rnd::Graph_Window GW_Window, mobj::Axis_Coord_System coord_system, const float h, const float k, const float g) {
     v_ht_H = h;
     v_ht_K = k;
 
@@ -638,7 +638,7 @@ float v_cff_R = 0.0f;
 
 const float f_cff_pos(float x);
 const float f_cff_neg(float x);
-void defgraph::circunference(rnd::Graph_Window GW_Window, rnd::Axis_Coord_System coord_system, const float h, const float k, const float r, const float g) {
+void defgraph::circunference(rnd::Graph_Window GW_Window, mobj::Axis_Coord_System coord_system, const float h, const float k, const float r, const float g) {
     v_cff_H = h;
     v_cff_K = k;
     v_cff_R = r;
@@ -665,7 +665,7 @@ float v_dep_B = 0.0f;
 const float f_dep_pos(float x);
 const float f_dep_neg(float x);
 
-void defgraph::elipse(rnd::Graph_Window GW_Window, rnd::Axis_Coord_System coord_system, const float h, const float k, const float a, const float b, const float g) {
+void defgraph::elipse(rnd::Graph_Window GW_Window, mobj::Axis_Coord_System coord_system, const float h, const float k, const float a, const float b, const float g) {
     v_dep_H = h;
     v_dep_K = k;
     v_dep_A = a;
@@ -691,7 +691,7 @@ float v_pb_P = 0.0f;
 
 const float f_pb_pos(float x);
 
-void defgraph::parabole(rnd::Graph_Window GW_Window, rnd::Axis_Coord_System coord_system, const float h, const float k, const float p, const float g) {
+void defgraph::parabole(rnd::Graph_Window GW_Window, mobj::Axis_Coord_System coord_system, const float h, const float k, const float p, const float g) {
     v_pb_H = h;
     v_pb_K = k;
     v_pb_P = p;
@@ -713,7 +713,7 @@ float v_hp_B = 0.0f;
 const float f_hp_pos(float x);
 const float f_hp_neg(float x);
 
-void defgraph::hiperbole(rnd::Graph_Window GW_Window, rnd::Axis_Coord_System coord_system, const float h, const float k, const float a, const float b, const float g) {
+void defgraph::hiperbole(rnd::Graph_Window GW_Window, mobj::Axis_Coord_System coord_system, const float h, const float k, const float a, const float b, const float g) {
     v_hp_H = h;
     v_hp_K = k;
     v_hp_A = a;
@@ -741,7 +741,7 @@ const float f_bt_y4(float x);
 const float f_bt_y5(float x);
 const float f_bt_y6(float x);
 
-void defgraph::batman(rnd::Graph_Window GW_Window, rnd::Axis_Coord_System coord_system, const float g) {
+void defgraph::batman(rnd::Graph_Window GW_Window, mobj::Axis_Coord_System coord_system, const float g) {
     coord_system.graphFunction(f_bt_y1p, g);
     coord_system.graphFunction(f_bt_y2, g);
     coord_system.graphFunction(f_bt_y1, g);

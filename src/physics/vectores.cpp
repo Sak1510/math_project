@@ -12,8 +12,8 @@ std::vector<physics::Vector> normal_vectors = {
     physics::Vector()
 };
 
-rnd::Axis_Coord_System coord_system_vector;
-rnd::Cartesian_Point vectors_origin = {10.0f, {0.0f, 0.0f}};
+mobj::Axis_Coord_System coord_system_vector;
+mobj::Cartesian_Point vectors_origin = {10.0f, {0.0f, 0.0f}};
 
 physics::Vector vector_sum;
 physics::Vector vector_sub;

@@ -235,7 +235,7 @@ void physics::Vector::drawVector(SDL_Renderer *renderer, SDL_FPoint origin, floa
         SDL_RenderDebugText(renderer, vector_point.x + font_size, vector_point.y - SDL_DEBUG_TEXT_FONT_CHARACTER_SIZE / 2, this->name.c_str());
 }
 
-physics::Vector physics::Vector::getCopyVectorOnAxisCoordSystem(rnd::Axis_Coord_System coord_system) {
+physics::Vector physics::Vector::getCopyVectorOnAxisCoordSystem(mobj::Axis_Coord_System coord_system) {
     const float scaler_x = coord_system.getAxisScaler(rnd::CoordType::X);
     const float scaler_y = coord_system.getAxisScaler(rnd::CoordType::Y);
 
@@ -243,13 +243,13 @@ physics::Vector physics::Vector::getCopyVectorOnAxisCoordSystem(rnd::Axis_Coord_
     return vector_copy;
 }
 
-void physics::Vector::drawOnAxisCoordSystem(rnd::Axis_Coord_System coord_system, rnd::FloatCartesian2 origin, float grosor, bool draw_name) {
+void physics::Vector::drawOnAxisCoordSystem(mobj::Axis_Coord_System coord_system, rnd::FloatCartesian2 origin, float grosor, bool draw_name) {
     Vector vector_copy = this->getCopyVectorOnAxisCoordSystem(coord_system);
     SDL_FPoint window_origin = coord_system.cartesianToSubPixel(origin);
     vector_copy.drawVector(coord_system.GW_Window.renderer, window_origin, grosor, draw_name);
 }
 
-rnd::FloatCartesian2 physics::Vector::getVectorPointOnAxisCoordSystem(rnd::Axis_Coord_System coord_system, rnd::FloatCartesian2 origin) {
+rnd::FloatCartesian2 physics::Vector::getVectorPointOnAxisCoordSystem(mobj::Axis_Coord_System coord_system, rnd::FloatCartesian2 origin) {
     Vector vector_copy = this->getCopyVectorOnAxisCoordSystem(coord_system);
     SDL_FPoint origin_axis_coord = coord_system.cartesianToSubPixel(origin);
     rnd::FloatCartesian2 vector_point_coord_system = coord_system.subPixeToCartesian(vector_copy.getVectorPoint(origin_axis_coord));

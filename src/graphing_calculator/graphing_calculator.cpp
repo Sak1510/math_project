@@ -1,4 +1,5 @@
 #include <graphics.hpp>
+#include <math_objs.hpp>
 #include <menu.hpp>
 #define LOCAL_DEBUG
 
@@ -13,28 +14,19 @@ bool gc_init = false;
 bool ig_init0 = false;
 bool ig_init1 = false;
 
-rnd::Axis_Coord_System gc_coord_system;
+mobj::Axis_Coord_System gc_coord_system;
 rnd::FloatCartesian2 gc_window_size;
 
-std::vector<rnd::Cartesian_Point> gc_cartesian_points = {
-    rnd::Cartesian_Point(10.0f, {1.0f, 1.0f}, {255, 0, 0, SDL_ALPHA_OPAQUE}),
-    rnd::Cartesian_Point(10.0f, {-1.0f, 1.0f}, {0, 255, 0, SDL_ALPHA_OPAQUE}),
-    rnd::Cartesian_Point(10.0f, {1.0f, -1.0f}, {0, 0, 255, SDL_ALPHA_OPAQUE})
-};
+std::vector<mobj::Cartesian_Point> gc_cartesian_points;
+std::vector<mobj::Euclidean_Segment2> gc_euclidean_segment;
 
-std::vector<rnd::Euclidean_Segment2> gc_euclidean_segment = {
-    rnd::Euclidean_Segment2(),
-    rnd::Euclidean_Segment2(),
-    rnd::Euclidean_Segment2()
-};
-
-const rnd::Cartesian_Point gc_init_point(10.0f, {0.0f, 0.0f}, {0, 0, 0, SDL_ALPHA_OPAQUE});
-rnd::Cartesian_Point gc_new_point = gc_init_point;
+const mobj::Cartesian_Point gc_init_point(10.0f, {0.0f, 0.0f}, {0, 0, 0, SDL_ALPHA_OPAQUE});
+mobj::Cartesian_Point gc_new_point = gc_init_point;
 SDL_FColor gc_float_color_new_point, gc_float_color;
 
 const float f(float x);
 const float g(float x);
-const size_t gc_getActualPointSelected(std::vector<rnd::Cartesian_Point> points);
+const size_t gc_getActualPointSelected(std::vector<mobj::Cartesian_Point> points);
 
 void graphing_calculator_ImGuiParam(const char *str_name, bool &menu_on);
 void pmain::graphing_calculator(rnd::Graph_Window &GW_Window, const char *str_name, bool &menu_on) {
@@ -51,26 +43,6 @@ void pmain::graphing_calculator(rnd::Graph_Window &GW_Window, const char *str_na
     // gc_coord_system.graphFunction(g, 3.0f); 
     gc_coord_system.showCoords(true, true);
 
-
-    // El punto rojo es el p1, y el punto verde es el p2
-    gc_euclidean_segment.at(0).setCoords(gc_cartesian_points.at(0), gc_cartesian_points.at(1));
-    gc_euclidean_segment.at(1).setCoords(gc_cartesian_points.at(1), gc_cartesian_points.at(2));
-    gc_euclidean_segment.at(2).setCoords(gc_cartesian_points.at(2), gc_cartesian_points.at(0));
-    
-    SDL_FPoint coords[2] = {
-        gc_coord_system.cartesianToSubPixel(gc_cartesian_points.at(0).coords),
-        gc_coord_system.cartesianToSubPixel(gc_cartesian_points.at(1).coords),        
-    };
-    SDL_RenderDebugTextFormat(GW_Window.renderer, 
-        coords[0].x + SDL_DEBUG_TEXT_FONT_CHARACTER_SIZE+ 1.5f * gc_cartesian_points.at(0).radius, 
-        coords[0].y - SDL_DEBUG_TEXT_FONT_CHARACTER_SIZE, "P1"
-    );
-    SDL_RenderDebugTextFormat(GW_Window.renderer, 
-        coords[1].x + SDL_DEBUG_TEXT_FONT_CHARACTER_SIZE+ 1.5f * gc_cartesian_points.at(1).radius, 
-        coords[1].y - SDL_DEBUG_TEXT_FONT_CHARACTER_SIZE, "P2"
-    );
-
-    SDL_FColor pcolor_r = {1.0f, 0.0f, 0.0f, 1.0f}, pcolor_n = {0.0f, 0.0f, 0.0f, 1.0f};
     for(auto &s : gc_euclidean_segment) {
         s.render(gc_coord_system);
         s.select(gc_coord_system);
@@ -196,7 +168,7 @@ void graphing_calculator_ImGuiParam(const char *str_name, bool &menu_on) {
     ImGui::Begin("Propiedades del objeto", nullptr, ImGuiWindowFlags_NoMove);
     const size_t id_point = gc_getActualPointSelected(gc_cartesian_points);
     if(id_point != gc_cartesian_points.size() + 1) {
-        rnd::Cartesian_Point& gc_ap = gc_cartesian_points.at(id_point);  // gc_Actual_Point
+        mobj::Cartesian_Point& gc_ap = gc_cartesian_points.at(id_point);  // gc_Actual_Point
         gc_float_color = rnd::ColorToFColor(gc_ap.color);                // gc_Float_Color
 
         ImGui::Text("El punto %d esta seleccionado", id_point);
@@ -221,7 +193,7 @@ const float g(float x) {
     return - x * x / 4.0f + 5.0f;
 }
 
-const size_t gc_getActualPointSelected(std::vector<rnd::Cartesian_Point> points) {
+const size_t gc_getActualPointSelected(std::vector<mobj::Cartesian_Point> points) {
     // Si encuentra uno seleccionado, devuelve el seleccionado.
     for(size_t i = 0; i < points.size(); i++)
         if(points[i].IsSelected()) 

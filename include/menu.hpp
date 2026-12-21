@@ -43,6 +43,7 @@ namespace menu {
         // Metodos de Calculo
         mcm,                    // m.c.m. => Minimo Común Multiplo
         mcd,                    // m.c.d. => Minimo Común Divisor
+        obj_test,               // Prueba del manejo de objetos
     };
 
     class CategoryMenu {

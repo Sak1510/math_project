@@ -14,6 +14,7 @@
 #include <cpp_libs.hpp>
 #include <SDL3\SDL.h>
 #include <graphics.hpp>
+#include <math_objs.hpp>
 
 #define PI 3.14156f
 #define ERROR 1e-5f
@@ -113,9 +114,9 @@ namespace physics {
         void drawVector(SDL_Renderer *renderer, SDL_FPoint origin, float grosor, bool draw_name = true);
 
         // Implementaciones con Axis_Coord_System
-        Vector getCopyVectorOnAxisCoordSystem(rnd::Axis_Coord_System coord_system);
-        void drawOnAxisCoordSystem(rnd::Axis_Coord_System coord_system, rnd::FloatCartesian2 origin, float grosor, bool draw_name = true);
-        rnd::FloatCartesian2 getVectorPointOnAxisCoordSystem(rnd::Axis_Coord_System coord_system, rnd::FloatCartesian2 origin);
+        Vector getCopyVectorOnAxisCoordSystem(mobj::Axis_Coord_System coord_system);
+        void drawOnAxisCoordSystem(mobj::Axis_Coord_System coord_system, rnd::FloatCartesian2 origin, float grosor, bool draw_name = true);
+        rnd::FloatCartesian2 getVectorPointOnAxisCoordSystem(mobj::Axis_Coord_System coord_system, rnd::FloatCartesian2 origin);
 
         Vector operator+(const Vector &v_sum) const;
         Vector operator-(const Vector &v_res) const;

@@ -22,7 +22,7 @@ physics::Vector earth_aceleration;
 void solar_system_ImGuiParam(const char *str_name, bool &menu_on);
 void pmain::solar_system(rnd::Graph_Window &GW_Window, const char* str_name, bool &menu_on) {
     SDL_FPoint origin_point = {GW_Window.width/2, GW_Window.height/2};          // Punto de referencia de coordenadas
-    rnd::Axis_Coord_System axis_reference(origin_point, GW_Window);
+    mobj::Axis_Coord_System axis_reference(origin_point, GW_Window);
 
     // Planeta tierra
     if(listo) {

@@ -54,6 +54,7 @@ void pmain::space_vectors(rnd::Graph_Window &GW_Window, const char *str_name, bo
         sp_cf.a - sp_cs.a
     };
 
+    // Dibuja el degradado
     for(float y_line = sp_ystart; y_line <= sp_yfinal; y_line += 1.0f) {
         const float multiplicator = (y_line - sp_ystart) / sp_color_bar.height;
         SDL_SetRenderDrawColorFloat(GW_Window.renderer, 
