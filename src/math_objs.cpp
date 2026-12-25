@@ -1,5 +1,31 @@
 #include <math_objs.hpp>
 
+std::string mobj::getStrObjType(Obj_Type t) {
+    switch(t) {
+        case Obj_Type::Math_Obj:            return "Math_Obj";         
+        case Obj_Type::Axis_Coord_System:   return "Axis_Coord_System";
+        case Obj_Type::Cartesian_Point:     return "Cartesian_Point";  
+        case Obj_Type::Euclidian_Segment:   return "Euclidian_Semgnet";
+        case Obj_Type::Vector:              return "Vector";           
+    }
+}
+
+mobj::Math_Obj::Math_Obj(void) {
+    this->obj_id = 0;
+}
+
+mobj::ID_Status mobj::Math_Obj::getID(void) {
+    return {this->obj_id, ID_Error::No_Error};
+}
+
+mobj::Obj_Type mobj::Math_Obj::getObjType(void) {
+    return this->obj_type;
+}
+
+void mobj::Root_Obj::setRootObj(Math_Obj &obj) {
+
+}
+
 // Se encarga de crear un nuevo ID para el objeto dado.
 mobj::ID_Status mobj::Root_Obj::newID(Math_Obj &obj) { 
     // 1. El objeto ya tiene un ID?
@@ -29,11 +55,11 @@ mobj::ID_Status mobj::Root_Obj::getID(Math_Obj *obj) {
     } else return {0, ID_Error::No_ID_Exist};       // Si no existe, devuelve 0 e indica que no existe.
 }
 
-mobj::Math_Obj* mobj::Root_Obj::getOBJ(size_t id) {
-    auto it = this->map_obj.find(id);
-    if(it != this->map_obj.end()) {
-        return it->second;
-    } else return nullptr;
+mobj::Math_Obj* mobj::Root_Obj::getOBJ(size_t id) { 
+    auto it = this->map_obj.find(id);               // Busca el objeto dentro del map
+    if(it != this->map_obj.end()) {                 // Comprueba que el objeto si exista
+        return it->second;                          // Devuelve el puntero del obj
+    } else return nullptr;                          // Si no existe el obj, entonces devuelve nullptr
 }
 
 void mobj::Root_Obj::delID(size_t id) {
@@ -57,6 +83,11 @@ mobj::Axis_Coord_System::Axis_Coord_System(SDL_FPoint origin, Graph_Window GW_Wi
     this->GW_Window = GW_Window;
     this->rotation = rotation;
 }
+
+void mobj::Axis_Coord_System::update(void) {
+    // ?
+}
+
 
 void AxisCoordSystemDebug(rnd::CoordType axis, mobj::cartesian_axis_info &axis_info) {
     const std::string str_axis = (axis == rnd::CoordType::X) ? " ##X" : " ##Y";
@@ -650,6 +681,7 @@ int mobj::Cartesian_Point::render(Axis_Coord_System coord_system) {
         -2.0f * this->radius, 2.0f * this->radius
     };
 
+
     if(!inScreen((float *)&pixel_coords, coord_system.GW_Window, limits))
         return -1;
     
@@ -714,7 +746,7 @@ int mobj::Cartesian_Point::drag(Axis_Coord_System& coord_system) {
     const float nums_initial_x = coord_system.axis_x_info.nums_initial;
     const float nums_initial_y = coord_system.axis_y_info.nums_initial;
     for(float i = coord_system.axis_x_info.nums_first_render; i <= coord_system.axis_x_info.nums_last_render; i += 1.0f) {
-        anchor_x = std::abs(this->coords.x - i * nums_initial_x) < 0.05f;
+        anchor_x = std::abs(this->coords.x - i * nujms_initial_x) < 0.05f;
 
         for(float j = coord_system.axis_y_info.nums_first_render; j <= coord_system.axis_y_info.nums_last_render; j += 1.0f) {
             anchor_y = std::abs(this->coords.y - j * nums_initial_y) < 0.05f;

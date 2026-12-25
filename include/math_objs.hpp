@@ -8,13 +8,6 @@ using namespace rnd;
 
 // mobj => Math Obj donde Math se abrevia como "m"
 namespace mobj {    
-    class Math_Obj {
-    private:
-        size_t obj_id;
-    public:
-        Math_Obj(size_t obj_id);    
-    };
-
     enum ID_Error {
         No_Error = 0,
         ID_Exist,
@@ -25,7 +18,42 @@ namespace mobj {
     typedef struct ID_Status {
         const size_t ID;
         const ID_Error error;
-    } ID_Status;
+    } ID_Status;    
+    
+    enum class Obj_Type {
+        Math_Obj = 0,
+        Axis_Coord_System,
+        Cartesian_Point,
+        Euclidian_Segment,
+        Vector
+    };
+
+    std::string getStrObjType(Obj_Type t);
+
+    class Math_Obj {
+    private:
+        size_t obj_id;
+        Obj_Type obj_type = Obj_Type::Math_Obj;
+    public:
+        Math_Obj(void);
+        virtual void update() = 0;
+    
+        /**
+         *  Devuelve el ID del objeto si es que lo tiene asignado.
+         * 
+         *  \returns ID del obj en caso de tener. En caso contrarío, 
+         */
+        ID_Status getID(void);
+
+        /**
+         *  Metodo modificable en herencia. Devuelve el tipo de objeto en forma de Obj_Type enum.
+         *  Es obligatorio implementarlo en todas sus herencias (por eso = 0).
+         *  
+         *  \returns Sea el caso, el tipo de obj (Axis_Coord_System, Cartesian_Point...). De lo contrarío
+         *  devuelve "Obj_Type::OT_Math_Obj" como default.
+         */
+        Obj_Type getObjType(void);
+    };
 
     // El objeto raíz de todos los demás objetos creados. Guarda la lista de id's principalmente
     class Root_Obj {
@@ -35,6 +63,7 @@ namespace mobj {
         std::unordered_map<Math_Obj*, size_t> unmap_obj = {{nullptr, 0}};
 
     public:
+        void setRootObj(Math_Obj &obj);
         ID_Status newID(Math_Obj &obj);
         ID_Status getID(Math_Obj *obj);
         Math_Obj* getOBJ(size_t id);
@@ -70,8 +99,10 @@ namespace mobj {
     } cartesian_axis_info;  
 
     // Sistema de coordenadas como objeto base de todo el programa. Permite escalar en sí mismo.
-    class Axis_Coord_System {
+    class Axis_Coord_System : public Math_Obj {
     private:
+        Obj_Type obj_type = Obj_Type::Axis_Coord_System;
+
         /**
          *  Renderiza los números del eje de las X's.
          *  \param signe Signo de renderizado. 
@@ -131,6 +162,8 @@ namespace mobj {
         cartesian_axis_info axis_y_info;        // Información general del eje Y.
 
 
+        /* ----     Math_Obj herency    ---- */
+        void update(void) override;
 
         /* ----     Constructors    ---- */
         Axis_Coord_System(void);
