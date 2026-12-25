@@ -746,7 +746,7 @@ int mobj::Cartesian_Point::drag(Axis_Coord_System& coord_system) {
     const float nums_initial_x = coord_system.axis_x_info.nums_initial;
     const float nums_initial_y = coord_system.axis_y_info.nums_initial;
     for(float i = coord_system.axis_x_info.nums_first_render; i <= coord_system.axis_x_info.nums_last_render; i += 1.0f) {
-        anchor_x = std::abs(this->coords.x - i * nujms_initial_x) < 0.05f;
+        anchor_x = std::abs(this->coords.x - i * nums_initial_x) < 0.05f;
 
         for(float j = coord_system.axis_y_info.nums_first_render; j <= coord_system.axis_y_info.nums_last_render; j += 1.0f) {
             anchor_y = std::abs(this->coords.y - j * nums_initial_y) < 0.05f;
